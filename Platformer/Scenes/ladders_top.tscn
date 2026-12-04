@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://crke4jkmools5"]
+
+[ext_resource type="Texture2D" uid="uid://7ql7n1ypuk3v" path="res://Objects/platformPack_tile037.png" id="1_dl0pb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15q6v"]
+size = Vector2(64, 64)
+
+[node name="Ladders_Top" type="Area2D" unique_id=1742114341]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1294023768]
+texture = ExtResource("1_dl0pb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=361004214]
+shape = SubResource("RectangleShape2D_15q6v")

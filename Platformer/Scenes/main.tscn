@@ -1,10 +1,9 @@
 [gd_scene format=4 uid="uid://bpmrvciu2q13f"]
 
 [ext_resource type="PackedScene" uid="uid://c0wsr8wvwan15" path="res://Scenes/player.tscn" id="1_jjvhh"]
-[ext_resource type="Script" uid="uid://cx1vh4ov4ggld" path="res://Scripts/New_Player_Movement.gd" id="2_kry3j"]
-[ext_resource type="Texture2D" uid="uid://bypjtfeiu1bpv" path="res://Objects/platformPack_tile038.png" id="3_kry3j"]
+[ext_resource type="PackedScene" uid="uid://crke4jkmools5" path="res://Scenes/ladders_top.tscn" id="4_6bp64"]
 [ext_resource type="Texture2D" uid="uid://bkja1poaorgxw" path="res://Objects/sokoban_tilesheet.png" id="4_kry3j"]
-[ext_resource type="Texture2D" uid="uid://7ql7n1ypuk3v" path="res://Objects/platformPack_tile037.png" id="5_21xkr"]
+[ext_resource type="PackedScene" uid="uid://boh2i6txhc5jg" path="res://Scenes/ladders_bottom.tscn" id="5_344ge"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6bp64"]
 texture = ExtResource("4_kry3j")
@@ -171,63 +170,51 @@ texture_region_size = Vector2i(64, 64)
 [sub_resource type="TileSet" id="TileSet_6bp64"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
 terrain_set_0/mode = 0
 sources/8 = SubResource("TileSetAtlasSource_6bp64")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kry3j"]
-texture = ExtResource("5_21xkr")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-3:0/0 = 0
-0:1/0 = 0
-3:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-0:3/0 = 0
-3:3/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
-texture = ExtResource("3_kry3j")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-0:1/0 = 0
-3:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-0:3/0 = 0
-3:3/0 = 0
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ynf5e"]
+resource_name = "Ladders"
+scenes/1/scene = ExtResource("4_6bp64")
+scenes/2/scene = ExtResource("5_344ge")
 
 [sub_resource type="TileSet" id="TileSet_15q6v"]
 tile_size = Vector2i(64, 64)
-physics_layer_0/collision_layer = 2
-physics_layer_0/collision_mask = 2
-sources/0 = SubResource("TileSetAtlasSource_kry3j")
-sources/1 = SubResource("TileSetAtlasSource_21xkr")
+physics_layer_0/collision_layer = 4
+physics_layer_0/collision_mask = 0
+sources/2 = SubResource("TileSetScenesCollectionSource_ynf5e")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15q6v"]
+size = Vector2(194, 258)
 
 [node name="Main" type="Node2D" unique_id=320186115]
 
 [node name="Solid Ground" type="TileMapLayer" parent="." unique_id=991620134]
 tile_map_data = PackedByteArray("AAAKAAQACAAJAAUAAAABAAYACAAKAAAAAAABAAcACAAFAAEAAAACAAcACAABAAIAAAADAAcACAABAAIAAAAEAAcACAABAAIAAAAFAAcACAABAAIAAAAGAAYACAAJAAUAAAAGAAcACAABAAIAAAAHAAcACAABAAIAAAAIAAYACAAIAAIAAAAIAAcACAABAAEAAAAJAAYACAAIAAIAAAAJAAcACAABAAEAAAAKAAYACAAFAAAAAAALAAYACAAFAAAAAAAMAAYACAAFAAIAAAANAAUACAAHAAIAAAANAAYACAAIAAYAAAAOAAUACAAMAAMAAAAOAAYACAAFAAAAAAAPAAIACAAJAAUAAAAPAAYACAAFAAAAAAAQAAUACAAKAAAAAAAQAAYACAAFAAEAAAA=")
 tile_set = SubResource("TileSet_6bp64")
+rendering_quadrant_size = 64
 physics_quadrant_size = 64
+navigation_enabled = false
 
 [node name="Ladders" type="TileMapLayer" parent="." unique_id=1594531120]
-tile_map_data = PackedByteArray("AAAPAAUAAQAAAAAAAAAPAAQAAQAAAAAAAAAPAAMAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAPAAUAAgAAAAAAAgAPAAQAAgAAAAAAAgAPAAMAAgAAAAAAAQA=")
 tile_set = SubResource("TileSet_15q6v")
 rendering_quadrant_size = 64
-use_kinematic_bodies = true
-
-[node name="Player" parent="." unique_id=275900860 instance=ExtResource("1_jjvhh")]
-position = Vector2(288, 352)
-script = ExtResource("2_kry3j")
+physics_quadrant_size = 64
+navigation_enabled = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=62054121]
 position = Vector2(576, 328)
 position_smoothing_enabled = true
+
+[node name="Going Crazy" type="Area2D" parent="." unique_id=785089107]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Going Crazy" unique_id=2141201571]
+position = Vector2(608, 256)
+shape = SubResource("RectangleShape2D_15q6v")
+
+[node name="Player" parent="." unique_id=458473250 instance=ExtResource("1_jjvhh")]
+position = Vector2(752, 224)
