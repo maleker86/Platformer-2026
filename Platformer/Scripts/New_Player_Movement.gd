@@ -3,6 +3,7 @@ extends CharacterBody2D
 const SPEED : int = 300
 const JUMP_VELOCITY : int = -450
 @onready var ladder_detector: RayCast2D = $Ladder_Detector
+@onready var ladder_detector_2: Area2D = $Ladder_Detector2
 
 var _on_ladder : bool = false
 
@@ -18,9 +19,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func _is_on_ladder() -> bool: 
-	if not ladder_detector.is_colliding():
-		return false
-	return true
+	if ladder_detector.is_colliding():
+		return true
+	return false
 
 func movement(delta: float) -> void:
 	# Add the gravity.
@@ -40,3 +41,14 @@ func movement(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	pass
 	
+
+
+
+func _on_ladder_detector_2_area_entered(area: Area2D) -> void:
+	print("Yeah")
+	pass # Replace with function body.
+
+
+func _on_ladder_detector_2_area_exited(area: Area2D) -> void:
+	print("Nah")
+	pass # Replace with function body.

@@ -7,6 +7,9 @@
 radius = 16.0
 height = 48.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15q6v"]
+size = Vector2(40, 48)
+
 [node name="Player" type="CharacterBody2D" unique_id=458473250]
 collision_layer = 2
 script = ExtResource("1_cvnsp")
@@ -17,15 +20,29 @@ texture = ExtResource("2_6t5aa")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451905400]
 shape = SubResource("CapsuleShape2D_h2yge")
 
-[node name="Ladder_Detector" type="RayCast2D" parent="." unique_id=320890254]
-top_level = true
-position = Vector2(0, -24)
-target_position = Vector2(0, 48)
-collision_mask = 4
-collide_with_areas = true
-
 [node name="LadderState" type="Label" parent="." unique_id=982840667]
 offset_left = -24.0
 offset_top = -48.0
 offset_right = 16.0
 offset_bottom = -25.0
+
+[node name="Ladder_Detector" type="RayCast2D" parent="." unique_id=320890254]
+top_level = true
+position = Vector2(0, 24)
+enabled = false
+target_position = Vector2(0, -56)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Ladder_Detector2" type="Area2D" parent="." unique_id=1381776606]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder_Detector2" unique_id=1452071516]
+position = Vector2(-4, 0)
+shape = SubResource("RectangleShape2D_15q6v")
+debug_color = Color(0.9517135, 7.70092e-07, 0.56471854, 0.41960785)
+
+[connection signal="area_entered" from="Ladder_Detector2" to="." method="_on_ladder_detector_2_area_entered"]
+[connection signal="area_exited" from="Ladder_Detector2" to="." method="_on_ladder_detector_2_area_exited"]
