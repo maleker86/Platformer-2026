@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpmrvciu2q13f"]
+
+[ext_resource type="Texture2D" uid="uid://wj2putwgb0ow" path="res://player_19.png" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://muopnld11xj1" path="res://ground_03.png" id="2_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(61, 61)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h2yge"]
+radius = 16.0
+height = 48.0
+
+[node name="Main" type="Node2D"]
+
+[node name="Ground Tile" type="StaticBody2D" parent="."]
+position = Vector2(256, 144)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground Tile"]
+position = Vector2(1, -1)
+texture = ExtResource("2_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground Tile"]
+position = Vector2(1.5, -1.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+debug_color = Color(0.90832037, 0.000117439035, 0.7388457, 0.41960785)
+
+[node name="Player" type="RigidBody2D" parent="."]
+position = Vector2(256, 56)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("1_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CapsuleShape2D_h2yge")
